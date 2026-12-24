@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Photo Gallery | Asghar Bhayo</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: white;
+    line-height: 1.6;
+}
+
+header {
+    background: rgba(7,20,38,.97);
+    border-bottom: 1px solid #26374d;
+    padding: 20px 6%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #e5bd72;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #aab7c9;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e5bd72;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 40px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    color: #e5bd72;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #aab7c9;
+}
+
+.gallery {
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px 20px 70px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.photo {
+    background: #10243c;
+    border: 1px solid #26374d;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.photo:hover {
+    transform: translateY(-6px);
+    border-color: #e5bd72;
+}
+
+.photo img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+}
+
+.photo h3 {
+    padding: 15px;
+    color: #e5bd72;
+    font-size: 17px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #26374d;
+    color: #aab7c9;
+    font-size: 13px;
+}
+
+#lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.92);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#lightbox img {
+    max-width: 95%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+#lightbox span {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 35px;
+    cursor: pointer;
+    color: white;
+}
+
+@media(max-width:600px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="navbar">
+    <div class="logo">🎓 Asghar Bhayo</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About Me</a>
+        <a href="index.html#course">My Course</a>
+        <a href="index.html#subjects">Subjects</a>
+        <a href="index.html#academic">Academic Work</a>
+        <a href="gallery.html">Photo Gallery</a>
+    </nav>
+</div>
+</header>
+
+<section class="hero">
+    <h1>My Photo Gallery</h1>
+    <p>Capturing My Academic Journey, Learning & Experiences</p>
+</section>
+
+<section class="gallery">
+<div class="gallery-grid">
+
+    <div class="photo">
+        <img src="images/photo1.jpg" alt="Classroom Activity" onclick="showImage(this.src)">
+        <h3>Classroom Activities</h3>
+    </div>
+
+    <div class="photo">
+        <img src="images/photo2.jpg" alt="Educational Workshop" onclick="showImage(this.src)">
+        <h3>Workshops & Training</h3>
+    </div>
+
+    <div class="photo">
+        <img src="images/photo3.jpg" alt="Presentation" onclick="showImage(this.src)">
+        <h3>Presentations</h3>
+    </div>
+
+    <div class="photo">
+        <img src="images/photo4.jpg" alt="Group Learning" onclick="showImage(this.src)">
+        <h3>Group Activities</h3>
+    </div>
+
+    <div class="photo">
+        <img src="images/photo5.jpg" alt="Academic Work" onclick="showImage(this.src)">
+        <h3>Academic Work</h3>
+    </div>
+
+    <div class="photo">
+        <img src="images/photo6.jpg" alt="Memorable Moments" onclick="showImage(this.src)">
+        <h3>Memorable Moments</h3>
+    </div>
+
+</div>
+</section>
+
+<div id="lightbox" onclick="this.style.display='none'">
+    <span>&times;</span>
+    <img id="largeImage" src="" alt="Gallery Image">
+</div>
+
+<footer>
+    © 2026 Asghar Bhayo | My Digital Academic Portfolio
+</footer>
+
+<script>
+function showImage(src) {
+    document.getElementById("largeImage").src = src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
