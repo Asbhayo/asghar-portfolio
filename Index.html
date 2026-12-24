@@ -1,0 +1,835 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Asghar Bhayo | Academic Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #071426;
+    --surface: #10243b;
+    --surface2: #142d48;
+    --gold: #e8bd68;
+    --teal: #42c6b5;
+    --white: #f4f7fb;
+    --muted: #b6c4d5;
+    --border: #28425e;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.7;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* Navigation */
+
+header {
+    background: rgba(7,20,38,.97);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 23px;
+}
+
+nav a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+nav a:hover { color: var(--gold); }
+
+/* Hero */
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, rgba(7,20,38,.97),
+    rgba(7,20,38,.76), rgba(7,20,38,.40)),
+    url('education-hero.png') center/cover no-repeat;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+    max-width: 750px;
+    padding: 85px 0;
+}
+
+.tag {
+    color: var(--teal);
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 58px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    margin-bottom: 15px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 25px;
+    border-radius: 6px;
+    background: var(--gold);
+    color: #071426;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--teal);
+    transform: translateY(-3px);
+}
+
+/* Common Sections */
+
+.section {
+    padding: 75px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.section-heading h2 span { color: var(--gold); }
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.line {
+    width: 55px;
+    height: 3px;
+    background: var(--teal);
+    margin: 15px auto;
+    border-radius: 5px;
+}
+
+/* About */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.profile-image {
+    background: var(--surface);
+    padding: 12px;
+    border: 1px solid var(--gold);
+    border-radius: 15px;
+}
+
+.profile-image img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+}
+
+.about-text h2 {
+    color: var(--gold);
+    font-size: 34px;
+    margin: 12px 0 5px;
+}
+
+.about-text h3 {
+    color: var(--teal);
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+/* Information Strip */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.stat {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat h3 {
+    color: var(--gold);
+    font-size: 23px;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Cards */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 27px;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    background: var(--surface2);
+}
+
+.card-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: var(--gold);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Subjects */
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.subject-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    transition: .3s;
+}
+
+.subject-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-5px);
+}
+
+.subject-icon { font-size: 35px; }
+
+.subject-card h3 {
+    color: var(--gold);
+    font-size: 17px;
+    margin: 13px 0;
+}
+
+.subject-card p {
+    color: var(--muted);
+    font-size: 13px;
+    flex: 1;
+}
+
+.subject-card button {
+    background: transparent;
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.subject-card button:hover {
+    background: var(--teal);
+    color: var(--bg);
+}
+
+/* Portfolio Areas */
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.portfolio-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.portfolio-item h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.portfolio-item p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Disclaimer */
+
+.disclaimer {
+    background: #14283d;
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.disclaimer h2 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.disclaimer p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* Footer */
+
+footer {
+    background: #050f1d;
+    border-top: 1px solid var(--border);
+    padding: 35px 0;
+    text-align: center;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+footer strong { color: var(--gold); }
+
+.footer-links {
+    margin: 15px 0;
+}
+
+.footer-links a {
+    color: var(--teal);
+    font-size: 13px;
+    margin: 0 10px;
+}
+
+/* Responsive */
+
+@media(max-width: 850px) {
+    nav { gap: 12px; }
+    nav a { font-size: 11px; }
+
+    .about-grid {
+        grid-template-columns: 260px 1fr;
+        gap: 30px;
+    }
+
+    .subject-grid { grid-template-columns: repeat(2,1fr); }
+    .grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero { min-height: 400px; }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .profile-image {
+        max-width: 280px;
+        margin: auto;
+    }
+
+    .subject-grid,
+    .grid,
+    .portfolio-grid,
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .section { padding: 50px 0; }
+
+    .section-heading h2 { font-size: 26px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<header>
+<div class="container navbar">
+
+    <div class="logo">🎓 Asghar Bhayo</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#course">My Course</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#academic">Academic Work</a>
+        <a href="#reflection">Reflection</a>
+    </nav>
+
+</div>
+</header>
+
+<!-- Hero -->
+
+<section class="hero">
+<div class="container">
+
+    <div class="hero-content">
+
+        <span class="tag">MY DIGITAL ACADEMIC PORTFOLIO</span>
+
+        <h1>Learning Today,<br>
+        <span>Leading Tomorrow.</span></h1>
+
+        <p>
+        Welcome to my Digital Academic Portfolio.
+        This platform documents my learning journey,
+        academic work, educational knowledge and
+        professional development throughout the Bridging Course.
+        </p>
+
+        <a href="#subjects" class="btn">
+            Explore My Learning →
+        </a>
+
+    </div>
+</div>
+</section>
+
+<!-- About Me -->
+
+<section class="section" id="about">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>About <span>Me</span></h2>
+        <div class="line"></div>
+        <p>My identity, educational background and professional journey.</p>
+    </div>
+
+    <div class="about-grid">
+
+        <div class="profile-image">
+            <img src="asghar-bhayo.png" alt="Asghar Bhayo">
+        </div>
+
+        <div class="about-text">
+
+            <span class="tag">INTRODUCTION</span>
+
+            <h2>Asghar Bhayo</h2>
+
+            <h3>Educator | Bridging Course Participant</h3>
+
+            <p>
+            I am an educator and lifelong learner who believes
+            in continuous professional development, knowledge
+            sharing and improving teaching practices.
+            </p>
+
+            <p>
+            This Digital Academic Portfolio represents my
+            educational journey, learning experiences,
+            academic assignments and understanding of
+            important educational concepts.
+            </p>
+
+            <p>
+            My aim is to connect theoretical knowledge
+            with practical classroom experiences and
+            become a more effective educator.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h3>01</h3>
+            <p>Academic Portfolio</p>
+        </div>
+
+        <div class="stat">
+            <h3>05</h3>
+            <p>Course Subjects</p>
+        </div>
+
+        <div class="stat">
+            <h3>∞</h3>
+            <p>Continuous Learning</p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- My Course -->
+
+<section class="section" id="course" style="background:#0b1b30;">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>My <span>Bridging Course</span></h2>
+        <div class="line"></div>
+        <p>A journey of professional learning and educational development.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-icon">📚</div>
+            <h3>Course Learning</h3>
+            <p>
+            Academic concepts, classroom discussions,
+            lectures and important topics studied
+            during the course.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">✍️</div>
+            <h3>Academic Development</h3>
+            <p>
+            Assignments, presentations, lesson plans
+            and practical academic activities.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🎯</div>
+            <h3>Professional Growth</h3>
+            <p>
+            Connecting educational theory with
+            classroom practice and improving
+            teaching skills.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- Subjects -->
+
+<section class="section" id="subjects">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Course <span>Subjects</span></h2>
+        <div class="line"></div>
+        <p>Explore the subjects and topics included in my Bridging Course.</p>
+    </div>
+
+    <div class="subject-grid">
+
+        <div class="subject-card">
+            <div class="subject-icon">📋</div>
+            <h3>Educational Assessment and Evaluation</h3>
+            <p>Assessment, testing, reliability, validity and student learning evaluation.</p>
+            <button onclick="openSubject(1)">Explore Subject →</button>
+        </div>
+
+        <div class="subject-card">
+            <div class="subject-icon">🔍</div>
+            <h3>Action Research</h3>
+            <p>Research methods, classroom problems and educational improvement.</p>
+            <button onclick="openSubject(2)">Explore Subject →</button>
+        </div>
+
+        <div class="subject-card">
+            <div class="subject-icon">💻</div>
+            <h3>ICT & AI in Education</h3>
+            <p>Information Communication Technology, digital learning and artificial intelligence.</p>
+            <button onclick="openSubject(3)">Explore Subject →</button>
+        </div>
+
+        <div class="subject-card">
+            <div class="subject-icon">📖</div>
+            <h3>Curriculum Development and Implementation</h3>
+            <p>Curriculum planning, development and classroom implementation.</p>
+            <button onclick="openSubject(4)">Explore Subject →</button>
+        </div>
+
+        <div class="subject-card">
+            <div class="subject-icon">✍️</div>
+            <h3>Pedagogical Content Knowledge (PCK-1 Sindhi)</h3>
+            <p>Sindhi language teaching, pedagogical skills and instructional methods.</p>
+            <button onclick="openSubject(5)">Explore Subject →</button>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- Academic Work -->
+
+<section class="section" id="academic" style="background:#0b1b30;">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Academic <span>Work</span></h2>
+        <div class="line"></div>
+        <p>Evidence of my learning, practice and academic activities.</p>
+    </div>
+
+    <div class="portfolio-grid">
+
+        <div class="portfolio-item">
+            <h3>📝 Assignments</h3>
+            <p>
+            My written assignments and academic tasks
+            completed during the Bridging Course.
+            </p>
+        </div>
+
+        <div class="portfolio-item">
+            <h3>🎤 Presentations</h3>
+            <p>
+            My presentations, educational charts
+            and classroom demonstrations.
+            </p>
+        </div>
+
+        <div class="portfolio-item">
+            <h3>📑 Lesson Plans</h3>
+            <p>
+            Teaching plans, classroom strategies
+            and practical learning activities.
+            </p>
+        </div>
+
+        <div class="portfolio-item">
+            <h3>🏆 Certificates & Achievements</h3>
+            <p>
+            My course certificates, educational
+            achievements and professional development.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- Learning Reflection -->
+
+<section class="section" id="reflection">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Learning <span>Reflection</span></h2>
+        <div class="line"></div>
+        <p>Reflecting on knowledge, experiences and professional growth.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">💡</div>
+        <h3>My Learning Journey</h3>
+        <p>
+        This section will document my personal understanding,
+        observations, classroom experiences, challenges
+        and reflections on the topics studied during
+        the Bridging Course.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- Resources -->
+
+<section class="section" id="resources" style="background:#0b1b30;">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Learning <span>Resources</span></h2>
+        <div class="line"></div>
+        <p>Educational material supporting my learning journey.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-icon">📚</div>
+            <h3>Study Notes</h3>
+            <p>Organized notes and important academic concepts.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🎬</div>
+            <h3>Multimedia</h3>
+            <p>Educational videos, presentations and visual materials.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌐</div>
+            <h3>Digital Learning</h3>
+            <p>Useful educational tools and learning references.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- Disclaimer -->
+
+<section class="section" id="disclaimer">
+<div class="container">
+
+    <div class="disclaimer">
+
+        <h2>⚠️ Academic Disclaimer</h2>
+
+        <p>
+        This website is my personal Digital Academic Portfolio,
+        developed to document my learning journey and academic
+        work throughout the Bridging Course.
+        </p>
+
+        <p>
+        It is an independent educational project and is
+        not an official government website or platform.
+        </p>
+
+        <p>
+        The explanations and opinions presented here reflect
+        my understanding of lectures, discussions and
+        educational activities. Content may be updated
+        and improved through feedback and further learning.
+        </p>
+
+    </div>
+</div>
+</section>
+
+<!-- Footer -->
+
+<footer>
+<div class="container">
+
+    <p><strong>Asghar Bhayo | Digital Academic Portfolio</strong></p>
+
+    <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#academic">Academic Work</a>
+    </div>
+
+    <p>© 2026 Personal Academic Portfolio. All Rights Reserved.</p>
+
+    <p>Learning Today, Leading Tomorrow.</p>
+
+    <p>Independent Educational Project | Not an Official Government Website</p>
+
+</div>
+</footer>
+
+<script>
+function openSubject(number) {
+    window.location.href = "subject.html?id=" + number;
+}
+</script>
+
+</body>
+</html>

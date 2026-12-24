@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit Learning | Bridging Course</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #071426;
+    color: white;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+header {
+    background: #09182d;
+    padding: 20px 5%;
+    border-bottom: 1px solid #315477;
+}
+
+.logo {
+    color: #ffc43d;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.hero, .content-box {
+    background: #102744;
+    border: 1px solid #315477;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.hero {
+    background: linear-gradient(120deg,#10345c,#142c48);
+}
+
+.label {
+    color: #ffc43d;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+h1 {
+    color: #ffc43d;
+    margin: 10px 0;
+    font-size: 30px;
+}
+
+h2 {
+    color: #ffc43d;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+h3 {
+    color: #ffc43d;
+    margin: 15px 0 7px;
+}
+
+p {
+    color: #d1dceb;
+    margin-bottom: 10px;
+}
+
+.sindhi {
+    direction: rtl;
+    text-align: right;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    color: #e5edf8;
+    line-height: 2;
+    margin-top: 8px;
+}
+
+ul {
+    padding-left: 25px;
+    color: #d1dceb;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #315477;
+    margin: 18px 0;
+}
+
+.question {
+    background: #09182d;
+    padding: 17px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.question label {
+    display: block;
+    color: #d1dceb;
+    margin: 7px 0;
+    cursor: pointer;
+}
+
+button {
+    background: #ffc43d;
+    color: #071426;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #ffda75;
+}
+
+#result {
+    color: #ffc43d;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.back {
+    display: inline-block;
+    color: #ffc43d;
+    text-decoration: none;
+    margin: 15px 0 30px;
+}
+
+footer {
+    background: #09182d;
+    text-align: center;
+    padding: 22px;
+    color: #9eb2ca;
+}
+
+@media(max-width:600px) {
+    h1 { font-size: 24px; }
+    .container { padding: 12px; }
+    .hero, .content-box { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎓 Bridging Course</div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+    <div class="label" id="courseName">COURSE</div>
+    <h1 id="unitTitle">Loading Unit...</h1>
+    <p>Learn • Understand • Practice</p>
+    <p>سکو • سمجھو • مشق ڪريو</p>
+</section>
+
+<div id="unitContent"></div>
+
+<a class="back" id="backLink" href="subject.html?id=1">
+    ← Back to Course Dashboard
+</a>
+
+</main>
+
+<footer>
+    © 2026 Bridging Course | Learning Management Portal
+</footer>
+
+<script>
+
+const courses = {
+1: {
+name: "Educational Assessment and Evaluation",
+units: [
+"Introduction to Assessment and Evaluation",
+"Types of Assessment",
+"Test Construction",
+"Reliability and Validity",
+"Table of Specifications"
+]
+},
+2: {
+name: "Action Research",
+units: [
+"Introduction to Action Research",
+"Identification of Classroom Problems",
+"Research Questions",
+"Data Collection Methods",
+"Data Analysis and Reflection"
+]
+},
+3: {
+name: "ICT & AI in Education",
+units: [
+"Introduction to ICT",
+"Digital Learning Tools",
+"Artificial Intelligence in Education",
+"Educational Technology",
+"Digital Safety and Ethics"
+]
+},
+4: {
+name: "Curriculum Development and Implementation",
+units: [
+"Introduction to Curriculum",
+"Elements of Curriculum",
+"Curriculum Development Models",
+"Curriculum Implementation",
+"Curriculum Evaluation"
+]
+},
+5: {
+name: "Pedagogical Content Knowledge (PCK-1 Sindhi)",
+units: [
+"Introduction to PCK",
+"Sindhi Language Teaching",
+"Listening and Speaking Skills",
+"Reading and Writing Skills",
+"Teaching Strategies and Assessment"
+]
+}
+};
+
+const params = new URLSearchParams(window.location.search);
+const courseId = params.get("course");
+const unitNo = Number(params.get("unit"));
+
+const course = courses[courseId];
+
+document.getElementById("backLink").href =
+"subject.html?id=" + courseId;
+
+if (!course || !unitNo || !course.units[unitNo - 1]) {
+
+    document.getElementById("unitTitle").textContent =
+    "Unit Not Found";
+
+    document.getElementById("unitContent").innerHTML =
+    "<div class='content-box'><p>Please select a valid unit from the course dashboard.</p></div>";
+
+} else {
+
+    document.getElementById("courseName").textContent =
+    course.name;
+
+    document.getElementById("unitTitle").textContent =
+    "Unit " + unitNo + ": " + course.units[unitNo - 1];
+
+    if (courseId == "1" && unitNo == 1) {
+
+    document.getElementById("unitContent").innerHTML = `
+
+    <section class="content-box">
+        <h2>1. Introduction to Assessment and Evaluation</h2>
+
+        <p>
+        Assessment and evaluation are important parts of the teaching
+        and learning process. They help teachers understand what
+        students have learned, identify learning difficulties and
+        improve teaching methods.
+        </p>
+
+        <p class="sindhi">
+        تشخيص ۽ جائزو پڙهائڻ ۽ سکڻ جي عمل جا اهم حصا آهن.
+        انهن ذريعي استاد معلوم ڪري ٿو ته شاگردن ڪيترو سکيو آهي،
+        کين ڪهڙيون ڏکيائيون آهن ۽ پڙهائڻ جي طريقي کي ڪيئن بهتر بڻائي سگهجي ٿو.
+        </p>
+    </section>
+
+    <section class="content-box">
+        <h2>2. Learning Objectives | سکيا جا مقصد</h2>
+
+        <p>After completing this unit, learners will be able to:</p>
+
+        <ul>
+            <li>Define assessment, measurement and evaluation.</li>
+            <li>Differentiate between assessment and evaluation.</li>
+            <li>Explain the purpose of assessment.</li>
+            <li>Identify assessment practices in the classroom.</li>
+        </ul>
+
+        <hr>
+
+        <p class="sindhi">
+        هن يونٽ جي مڪمل ٿيڻ کان پوءِ شاگرد:
+        </p>
+
+        <ul class="sindhi">
+            <li>تشخيص، ماپ ۽ جائزي جي وصف بيان ڪري سگهندا.</li>
+            <li>تشخيص ۽ جائزي ۾ فرق سمجهي سگهندا.</li>
+            <li>تشخيص جا مقصد بيان ڪري سگهندا.</li>
+            <li>ڪلاس روم ۾ تشخيص جا طريقا سڃاڻي سگهندا.</li>
+        </ul>
+    </section>
+
+    <section class="content-box">
+        <h2>3. Meaning of Assessment | تشخيص جي معنيٰ</h2>
+
+        <p>
+        Assessment is the process of collecting information about
+        students' knowledge, skills and learning progress.
+        </p>
+
+        <p class="sindhi">
+        تشخيص هڪ اهڙو عمل آهي، جنهن ذريعي شاگردن جي ڄاڻ،
+        صلاحيتن ۽ سکيا ۾ اڳڀرائي بابت معلومات گڏ ڪئي ويندي آهي.
+        </p>
+
+        <h3>Example | مثال</h3>
+
+        <p>
+        A teacher asks five questions after teaching a lesson
+        to check students' understanding.
+        </p>
+
+        <p class="sindhi">
+        استاد سبق پڙهائڻ کان پوءِ شاگردن جي سمجهه معلوم ڪرڻ
+        لاءِ پنج سوال پڇي ٿو.
+        </p>
+    </section>
+
+    <section class="content-box">
+        <h2>4. Meaning of Measurement | ماپ جي معنيٰ</h2>
+
+        <p>
+        Measurement is the process of assigning numbers or scores
+        to students' performance according to specific rules.
+        </p>
+
+        <p class="sindhi">
+        ماپ هڪ اهڙو عمل آهي، جنهن ۾ مقرر اصولن مطابق
+        شاگردن جي ڪارڪردگي کي انگن يا نمبرن ۾ ظاهر ڪيو ويندو آهي.
+        </p>
+
+        <h3>Example | مثال</h3>
+
+        <p>
+        A student gets 8 marks out of 10 in a mathematics test.
+        </p>
+
+        <p class="sindhi">
+        هڪ شاگرد رياضي جي ٽيسٽ ۾ 10 مان 8 نمبر حاصل ڪري ٿو.
+        </p>
+    </section>
+
+    <section class="content-box">
+        <h2>5. Meaning of Evaluation | جائزي جي معنيٰ</h2>
+
+        <p>
+        Evaluation is the process of making a judgment about
+        the quality or value of students' performance by using
+        assessment information and criteria.
+        </p>
+
+        <p class="sindhi">
+        جائزو هڪ اهڙو عمل آهي، جنهن ۾ تشخيص مان حاصل ڪيل
+        معلومات ۽ مقرر معيارن جي بنياد تي شاگردن جي ڪارڪردگي
+        جي معيار يا اهميت بابت فيصلو ڪيو ويندو آهي.
+        </p>
+
+        <h3>Example | مثال</h3>
+
+        <p>
+        A teacher reviews a student's test results and decides
+        whether the student has achieved the learning objectives.
+        </p>
+
+        <p class="sindhi">
+        استاد شاگرد جي ٽيسٽ جا نتيجا ڏسي فيصلو ڪري ٿو ته
+        شاگرد سکيا جا مقصد حاصل ڪيا آهن يا نه.
+        </p>
+    </section>
+
+    <section class="content-box">
+        <h2>6. Difference Between Assessment, Measurement and Evaluation</h2>
+        <p class="sindhi">
+        تشخيص، ماپ ۽ جائزي ۾ فرق
+        </p>
+
+        <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;color:#d1dceb;">
+            <tr style="color:#ffc43d;">
+                <th style="padding:10px;border:1px solid #315477;">Term</th>
+                <th style="padding:10px;border:1px solid #315477;">Meaning</th>
+                <th style="padding:10px;border:1px solid #315477;">Example</th>
+            </tr>
+            <tr>
+                <td style="padding:10px;border:1px solid #315477;">Assessment</td>
+                <td style="padding:10px;border:1px solid #315477;">Collecting learning information</td>
+                <td style="padding:10px;border:1px solid #315477;">Asking questions</td>
+            </tr>
+            <tr>
+                <td style="padding:10px;border:1px solid #315477;">Measurement</td>
+                <td style="padding:10px;border:1px solid #315477;">Giving numerical scores</td>
+                <td style="padding:10px;border:1px solid #315477;">8 out of 10 marks</td>
+            </tr>
+            <tr>
+                <td style="padding:10px;border:1px solid #315477;">Evaluation</td>
+                <td style="padding:10px;border:1px solid #315477;">Making a judgment</td>
+                <td style="padding:10px;border:1px solid #315477;">Deciding learning achievement</td>
+            </tr>
+        </table>
+        </div>
+
+        <p class="sindhi">
+        تشخيص ۾ معلومات گڏ ڪئي ويندي آهي، ماپ ۾ نمبر ڏنا ويندا آهن
+        ۽ جائزي ۾ انهن معلومات جي بنياد تي فيصلو ڪيو ويندو آهي.
+        </p>
+    </section>
+
+    <section class="content-box">
+        <h2>7. Purpose and Importance of Assessment</h2>
+        <p class="sindhi">تشخيص جا مقصد ۽ اهميت</p>
+
+        <ul>
+            <li>To identify students' learning needs.</li>
+            <li>To monitor students' progress.</li>
+            <li>To improve teaching strategies.</li>
+            <li>To provide feedback to students.</li>
+            <li>To identify strengths and weaknesses.</li>
+        </ul>
+
+        <hr>
+
+        <ul class="sindhi">
+            <li>شاگردن جي سکيا جون ضرورتون معلوم ڪرڻ.</li>
+            <li>شاگردن جي اڳڀرائي تي نظر رکڻ.</li>
+            <li>پڙهائڻ جي حڪمت عملين کي بهتر بڻائڻ.</li>
+            <li>شاگردن کي موٽ (Feedback) ڏيڻ.</li>
+            <li>شاگردن جون خوبيون ۽ ڪمزوريون معلوم ڪرڻ.</li>
+        </ul>
+    </section>
+
+    <section class="content-box">
+        <h2>8. Classroom Examples | ڪلاس روم جا مثال</h2>
+
+        <h3>Example 1: Oral Questions</h3>
+        <p>
+        The teacher asks questions during the lesson to check
+        students' understanding.
+        </p>
+        <p class="sindhi">
+        استاد سبق دوران سوال پڇي شاگردن جي سمجهه معلوم ڪري ٿو.
+        </p>
+
+        <h3>Example 2: Written Test</h3>
+        <p>
+        Students solve five questions and receive marks.
+        </p>
+        <p class="sindhi">
+        شاگرد پنج سوال حل ڪن ٿا ۽ کين نمبر ڏنا وڃن ٿا.
+        </p>
+
+        <h3>Example 3: Class Activity</h3>
+        <p>
+        Students work in groups and the teacher observes
+        their participation.
+        </p>
+        <p class="sindhi">
+        شاگرد گروپن ۾ ڪم ڪن ٿا ۽ استاد سندن شرڪت جو مشاهدو ڪري ٿو.
+        </p>
+    </section>
+
+    <section class="content-box">
+        <h2>9. Practice Quiz | مشقي سوال</h2>
+        <p>Choose the correct answer for each question.</p>
+        <p class="sindhi">هر سوال جو صحيح جواب چونڊيو.</p>
+
+        <form id="quizForm">
+
+            <div class="question">
+                <p><b>1. What is assessment?</b></p>
+                <label><input type="radio" name="q1" value="a"> Giving grades only</label>
+                <label><input type="radio" name="q1" value="b"> Collecting information about learning</label>
+                <label><input type="radio" name="q1" value="c"> Punishing students</label>
+            </div>
+
+            <div class="question">
+                <p><b>2. What is measurement?</b></p>
+                <label><input type="radio" name="q2" value="a"> Assigning numerical scores</label>
+                <label><input type="radio" name="q2" value="b"> Making a lesson plan</label>
+                <label><input type="radio" name="q2" value="c"> Asking students to read</label>
+            </div>
+
+            <div class="question">
+                <p><b>3. What is evaluation?</b></p>
+                <label><input type="radio" name="q3" value="a"> Collecting books</label>
+                <label><input type="radio" name="q3" value="b"> Making a judgment about performance</label>
+                <label><input type="radio" name="q3" value="c"> Writing notes</label>
+            </div>
+
+            <div class="question">
+                <p><b>4. Which is an example of assessment?</b></p>
+                <label><input type="radio" name="q4" value="a"> Asking questions during a lesson</label>
+                <label><input type="radio" name="q4" value="b"> Closing the school</label>
+                <label><input type="radio" name="q4" value="c"> Decorating the classroom</label>
+            </div>
+
+            <div class="question">
+                <p><b>5. Why do teachers assess students?</b></p>
+                <label><input type="radio" name="q5" value="a"> To identify learning needs</label>
+                <label><input type="radio" name="q5" value="b"> To waste time</label>
+                <label><input type="radio" name="q5" value="c"> To stop learning</label>
+            </div>
+
+            <button type="button" onclick="checkQuiz()">Submit Answers</button>
+
+            <p id="result"></p>
+
+        </form>
+    </section>
+
+    `;
+
+    } else {
+
+        document.getElementById("unitContent").innerHTML = `
+        <section class="content-box">
+            <h2>Unit Content</h2>
+            <p>Detailed learning material for this unit will be added soon.</p>
+            <p class="sindhi">
+            هن يونٽ جو تفصيلي تعليمي مواد جلد شامل ڪيو ويندو.
+            </p>
+        </section>`;
+    }
+}
+
+function checkQuiz() {
+
+    const answers = {
+        q1: "b",
+        q2: "a",
+        q3: "b",
+        q4: "a",
+        q5: "a"
+    };
+
+    let score = 0;
+
+    for (let question in answers) {
+        const selected =
+        document.querySelector('input[name="' + question + '"]:checked');
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    document.getElementById("result").textContent =
+    "Your Score: " + score + " / 5";
+}
+
+</script>
+
+</body>
+</html>

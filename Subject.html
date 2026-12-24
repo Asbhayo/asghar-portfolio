@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Dashboard | Bridging Course</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #071426;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #09182d;
+    padding: 20px 5%;
+    border-bottom: 1px solid #315477;
+}
+
+.logo {
+    color: #ffc43d;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.hero {
+    background: linear-gradient(120deg,#10345c,#142c48);
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #315477;
+}
+
+.hero-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #ffc43d;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #c5d4e5;
+    line-height: 1.7;
+}
+
+.section-title {
+    color: #ffc43d;
+    margin: 35px 0 20px;
+    font-size: 22px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.stat {
+    background: #102744;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #315477;
+}
+
+.stat span {
+    font-size: 28px;
+}
+
+.stat h3 {
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+.stat p {
+    color: #a9bad0;
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+.units {
+    display: grid;
+    gap: 12px;
+}
+
+.unit {
+    background: #102744;
+    padding: 20px;
+    border: 1px solid #315477;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: .3s;
+}
+
+.unit:hover, .resource:hover {
+    border-color: #ffc43d;
+    transform: translateY(-3px);
+}
+
+.unit-icon {
+    font-size: 25px;
+}
+
+.unit h3 {
+    font-size: 16px;
+}
+
+.unit p {
+    color: #9eb2ca;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.resources {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.resource {
+    background: #102744;
+    padding: 25px 15px;
+    border: 1px solid #315477;
+    border-radius: 12px;
+    text-align: center;
+    transition: .3s;
+}
+
+.resource span {
+    font-size: 35px;
+}
+
+.resource h3 {
+    margin-top: 12px;
+    font-size: 16px;
+}
+
+.resource p {
+    color: #9eb2ca;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 35px;
+    color: #ffc43d;
+    text-decoration: none;
+}
+
+footer {
+    background: #09182d;
+    padding: 25px;
+    text-align: center;
+    color: #8999ad;
+    margin-top: 40px;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.portfolio-card {
+    background: #102744;
+    border: 1px solid #315477;
+    border-radius: 12px;
+    padding: 22px;
+    transition: .3s;
+}
+
+.portfolio-card:hover {
+    border-color: #ffc43d;
+    transform: translateY(-3px);
+}
+
+.portfolio-card span {
+    font-size: 28px;
+}
+
+.portfolio-card h3 {
+    color: #ffc43d;
+    margin: 12px 0;
+    font-size: 17px;
+}
+
+.portfolio-card p {
+    color: #a9bad0;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+@media(max-width:650px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:650px) {
+    .stats, .resources {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎓 Bridging Course</div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-icon" id="icon"></div>
+        <h1 id="title"></h1>
+        <p id="description"></p>
+
+        <div class="stats">
+            <div class="stat">
+                <span>📚</span>
+                <h3 id="unitCount">0 Units</h3>
+                <p>Course Chapters</p>
+            </div>
+
+            <div class="stat">
+                <span>📝</span>
+                <h3>Assignments</h3>
+                <p>Learning Tasks</p>
+            </div>
+
+            <div class="stat">
+                <span>🎯</span>
+                <h3>Assessments</h3>
+                <p>Tests and Quizzes</p>
+            </div>
+        </div>
+    </section>
+
+    <h2 class="section-title">📚 Course Units / Chapters</h2>
+
+    <div class="units" id="units"></div>
+	
+	
+<h2 class="section-title">🎓 My Academic Learning Portfolio</h2>
+
+<div class="portfolio-grid">
+
+    <div class="portfolio-card">
+        <span>📚</span>
+        <h3>Topics Studied</h3>
+        <p>Course topics and concepts covered during my learning journey.</p>
+    </div>
+
+    <div class="portfolio-card">
+        <span>💡</span>
+        <h3>Important Concepts</h3>
+        <p>Key ideas, definitions and important academic knowledge.</p>
+    </div>
+
+    <div class="portfolio-card">
+        <span>🧠</span>
+        <h3>My Understanding</h3>
+        <p>My personal understanding of the concepts studied.</p>
+    </div>
+
+    <div class="portfolio-card">
+        <span>🏫</span>
+        <h3>Classroom Examples</h3>
+        <p>Practical examples and applications in classroom teaching.</p>
+    </div>
+
+    <div class="portfolio-card">
+        <span>📝</span>
+        <h3>Assignments & Activities</h3>
+        <p>Academic tasks, presentations and learning activities.</p>
+    </div>
+
+    <div class="portfolio-card">
+        <span>🌱</span>
+        <h3>Learning Reflection</h3>
+        <p>My experiences, achievements and reflections as an educator.</p>
+    </div>
+
+</div>
+
+
+    <h2 class="section-title">📂 Learning Resources</h2>
+
+    <div class="resources">
+
+        <div class="resource">
+            <span>📄</span>
+            <h3>Lecture Notes</h3>
+            <p>Study Material</p>
+        </div>
+
+        <div class="resource">
+            <span>📊</span>
+            <h3>Presentations</h3>
+            <p>PowerPoint Slides</p>
+        </div>
+
+        <div class="resource">
+            <span>📝</span>
+            <h3>Assignments</h3>
+            <p>Tasks and Activities</p>
+        </div>
+
+        <div class="resource">
+            <span>📋</span>
+            <h3>Quizzes</h3>
+            <p>Practice Questions</p>
+        </div>
+
+        <div class="resource">
+            <span>🎯</span>
+            <h3>Tests</h3>
+            <p>Course Assessment</p>
+        </div>
+
+        <div class="resource">
+            <span>📁</span>
+            <h3>Extra Resources</h3>
+            <p>Additional Learning</p>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="back">
+        ← Back to Homepage
+    </a>
+
+</main>
+
+<footer>
+    © 2026 Bridging Course | Learning Management Portal
+</footer>
+
+<script>
+
+
+const subjects = {
+
+1: {
+icon: "📋",
+title: "Educational Assessment and Evaluation",
+description: "Learn assessment methods, evaluation techniques and measurement of student learning.",
+units: [
+"Introduction to Assessment and Evaluation",
+"Types of Assessment",
+"Test Construction",
+"Reliability and Validity",
+"Table of Specifications"
+]
+},
+
+2: {
+icon: "🔍",
+title: "Action Research",
+description: "Learn how teachers can identify classroom problems and improve teaching through research.",
+units: [
+"Introduction to Action Research",
+"Identification of Classroom Problems",
+"Research Questions",
+"Data Collection Methods",
+"Data Analysis and Reflection"
+]
+},
+
+3: {
+icon: "💻",
+title: "ICT & AI in Education",
+description: "Explore information technology, digital learning tools and artificial intelligence in education.",
+units: [
+"Introduction to ICT",
+"Digital Learning Tools",
+"Artificial Intelligence in Education",
+"Educational Technology",
+"Digital Safety and Ethics"
+]
+},
+
+4: {
+icon: "📚",
+title: "Curriculum Development and Implementation",
+description: "Understand curriculum planning, development, implementation and evaluation.",
+units: [
+"Introduction to Curriculum",
+"Elements of Curriculum",
+"Curriculum Development Models",
+"Curriculum Implementation",
+"Curriculum Evaluation"
+]
+},
+
+5: {
+icon: "✍️",
+title: "Pedagogical Content Knowledge (PCK-1 Sindhi)",
+description: "Develop pedagogical skills for effective teaching of the Sindhi language.",
+units: [
+"Introduction to PCK",
+"Sindhi Language Teaching",
+"Listening and Speaking Skills",
+"Reading and Writing Skills",
+"Teaching Strategies and Assessment"
+]
+}
+
+};
+
+const id = new URLSearchParams(
+window.location.search
+).get("id");
+
+const subject = subjects[id];
+
+if(subject) {
+
+document.getElementById("icon").textContent =
+subject.icon;
+
+document.getElementById("title").textContent =
+subject.title;
+
+document.getElementById("description").textContent =
+subject.description;
+
+document.getElementById("unitCount").textContent =
+subject.units.length + " Units";
+
+document.getElementById("units").innerHTML =
+subject.units.map((unit,index) => `
+<a href="unit.html?course=${id}&unit=${index+1}"
+style="text-decoration:none;color:white;">
+
+<div class="unit">
+    <div class="unit-icon">📖</div>
+    <div>
+        <h3>Unit ${index+1}: ${unit}</h3>
+        <p>Click to open unit dashboard →</p>
+    </div>
+</div>
+
+</a>
+`).join("");
+
+} else {
+
+document.getElementById("title").textContent =
+"Subject Not Found";
+
+document.getElementById("description").textContent =
+"Please return to homepage and select a valid course.";
+
+}
+
+</script>
+
+
+
+</body>
+</html>
